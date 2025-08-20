@@ -1,0 +1,258 @@
+:root {
+  --bg-start: #fbeee6;
+  --bg-end: #e6f2f7;
+  --face: #f9dede;
+  --eye-bg: #1e293b;
+  --eye-glow: #fcd5ce;
+  --mouth-color: #14b8a6;
+  --border: #cbd5e1;
+  --text: #0a0f1e;
+  --led-color: #a3e635;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden; 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e0f7fa, #e1bee7);
+  color: var(--text);
+}
+
+/* CONTAINER CENTRÉ FIXE */
+.visage-container {
+  position: fixed; /* fixe à l’écran */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease forwards;
+  overflow: hidden;
+  z-index: 10;
+  padding: 10px; 
+  box-sizing: border-box;
+}
+
+.robot-face {
+  width: 300px;
+  max-width: 90vw;  
+  height: 260px;
+  max-height: 80vh; 
+  background: var(--face);
+  border: 3px solid var(--border);
+  border-radius: 28px;
+  position: relative;
+  box-shadow:
+    0 0 60px rgba(56, 189, 248, 0.35),
+    inset 0 0 28px rgba(56, 189, 248, 0.25);
+  animation: float 4.5s ease-in-out infinite;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+
+.eye {
+  width: 44px;
+  height: 44px;
+  background: var(--eye-bg);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--eye-glow);
+  position: absolute;
+  top: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: blink 6s infinite ease-in-out;
+}
+
+.left-eye { left: 55px; }
+.right-eye { right: 55px; }
+
+.eye-closed {
+  background: var(--face);
+  height: 12px !important;
+  top: 77px !important;
+  box-shadow: none !important;
+  border-radius: 8px;
+}
+
+.pupil {
+  width: 16px;
+  height: 16px;
+  background: var(--eye-glow);
+  border-radius: 50%;
+  box-shadow:
+    0 0 20px var(--eye-glow),
+    inset 0 0 6px rgba(255, 255, 255, 0.8);
+  animation: pulse 2.5s infinite ease-in-out,
+             lookAround 10s ease-in-out infinite alternate;
+}
+
+.mouth {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 60px;
+  border-bottom: 10px solid var(--mouth-color);
+  border-radius: 0 0 70px 70px / 0 0 60px 60px;
+  box-shadow: 0 0 24px var(--mouth-color);
+  animation: smilePulse 3s infinite ease-in-out;
+}
+
+.led-light {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 16px;
+  height: 16px;
+  background: var(--led-color);
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px var(--led-color),
+    inset 0 0 6px #4ade80;
+  animation: ledBlink 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 18px var(--eye-glow),
+                inset 0 0 6px rgba(255, 255, 255, 0.6);
+  }
+  50% {
+    transform: scale(1.3);
+    box-shadow: 0 0 28px var(--eye-glow),
+                inset 0 0 10px rgba(255, 255, 255, 0.8);
+  }
+}
+
+@keyframes smilePulse {
+  0%, 100% {
+    border-color: var(--mouth-color);
+    box-shadow: 0 0 22px var(--mouth-color);
+  }
+  50% {
+    border-color: #0d9488;
+    box-shadow: 0 0 28px #0d9488;
+  }
+}
+
+@keyframes ledBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes blink {
+  0%, 90%, 100% { height: 44px; }
+  95% { height: 8px; }
+}
+
+@keyframes lookAround {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(5px, 3px); }
+  50% { transform: translate(0, 5px); }
+  75% { transform: translate(-5px, 3px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 720px) {
+  .robot-face {
+    width: 260px;
+    height: 220px;
+  }
+
+  .eye {
+    width: 38px;
+    height: 38px;
+    top: 50px;
+  }
+
+  .left-eye {
+    left: 40px;
+  }
+
+  .right-eye {
+    right: 40px;
+  }
+
+  .pupil {
+    width: 14px;
+    height: 14px;
+  }
+
+  .mouth {
+    width: 110px;
+    height: 50px;
+    bottom: 45px;
+    border-bottom-width: 8px;
+  }
+
+  .led-light {
+    width: 14px;
+    height: 14px;
+    top: 10px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 500px) {
+  .robot-face {
+    width: 200px;
+    height: 180px;
+  }
+
+  .eye {
+    width: 30px;
+    height: 30px;
+    top: 40px;
+  }
+
+  .left-eye {
+    left: 30px;
+  }
+
+  .right-eye {
+    right: 30px;
+  }
+
+  .pupil {
+    width: 12px;
+    height: 12px;
+  }
+
+  .mouth {
+    width: 90px;
+    height: 40px;
+    bottom: 35px;
+    border-bottom-width: 6px;
+  }
+
+  .led-light {
+    width: 12px;
+    height: 12px;
+    top: 8px;
+    right: 10px;
+  }
+}
